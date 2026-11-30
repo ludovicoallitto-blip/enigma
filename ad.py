@@ -19,6 +19,9 @@ for b in a:
             for i in lettere:
                 if i not in text:
                     a[b][chiave]=i
+                    text+=i
+                    break
+print(a)
 plain=input("inserisci testo: ")
 br=False
 cript=""
@@ -57,3 +60,4 @@ for char in let:
     for key,h in dic2[char].items():
         finale+=h
 print(finale)
+
