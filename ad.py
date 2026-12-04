@@ -21,7 +21,7 @@ def cripta(lettere,a):
                         a[b][chiave]=i
                         text+=i
                         break
-    print(a)
+ 
     plain=input("inserisci testo: ")
     br=False
     cript=""
@@ -31,11 +31,12 @@ def cripta(lettere,a):
                 if valore==char:
                     cript+=b+chiave
                     br=True
-                    #break
+                    break
             if br==True:
                 br=False
                 break
     lun=len(cript)
+
     #prima riga e poi colonna
     r=1
     while r!=0:
@@ -55,8 +56,7 @@ def cripta(lettere,a):
                     cript1=cript1[1:]
     let=sorted(chiave2)
     finale=""
-    print(dic2)
-    print(f"let = {let}")
+    
     for i in range(N):
         for char in let:
             finale+=dic2[char][i]
@@ -81,12 +81,11 @@ def decripta(lettere,a):
                             break
                         dic2[key][i]=cript1[0]
                         cript1=cript1[1:]
-    print(dic2)
     for i in range(N):
             for char in chiave2:
                 finale+=dic2[char][i]
 
-    print(finale)
+    
     #ora bisogna fare la roba della scacchiera di polibio
     text=input("inserisci chiave: ")
     text1=text
@@ -107,7 +106,21 @@ def decripta(lettere,a):
     print(ris)
 
 def main():
-     cripta(lettere,a)
-     decripta(lettere,a)
+      print(r"""    ___    ____ _    _______________  __   ______  __
+   /   |  / __ \ |  / / ____/ ____/ |/ /  / __ \ \/ /
+  / /| | / / / / | / / /_  / / __ |   /  / /_/ /\  / 
+ / ___ |/ /_/ /| |/ / __/ / /_/ //   |_ / ____/ / /  
+/_/  |_/_____/ |___/_/    \____//_/|_(_)_/     /_/   
+                                                     """)
+      while True:
+        print("cosa vuoi fare?\n1. criptare\n2. decriptare\n3. uscire")
+        a=input()
+        if a=="1":
+            cripta(lettere,a)
+            
+        if a=="2":
+            decripta(lettere,a)
+        if a=="3":
+            sys.exit("Arrivederci")
 if __name__=="__main__":
      main()
